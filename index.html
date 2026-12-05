@@ -40,7 +40,18 @@ h1,h2,h3{font-family:Poppins,Inter,system-ui,sans-serif;margin:0;text-wrap:balan
 .eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#D4AF37}
 .price{font-family:Poppins,Inter,sans-serif;font-weight:700;font-size:34px;color:#F4F3EE;font-variant-numeric:tabular-nums;line-height:1.1}
 .price small{font-family:Inter,sans-serif;font-weight:500;font-size:14px;color:#A4A6AE}
-.ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;color:#C9CBD1}
+.ul{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:9px;color:#C9CBD1}
+.ul li{position:relative;padding-left:30px}
+.ul li::before{content:"";position:absolute;left:5px;top:.22em;width:6px;height:12px;border-right:2.5px solid #D4AF37;border-bottom:2.5px solid #D4AF37;transform:rotate(45deg)}
+.areatabs{display:flex;gap:8px;flex-wrap:wrap}
+.areatab{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #3B3C43;background:#141519;color:#F4F3EE;font:inherit;font-size:15px;font-weight:500;cursor:pointer;transition:transform .2s ease,border-color .2s ease,background-color .2s ease,color .2s ease}
+.areatab:hover{transform:translateY(-2px);border-color:#D4AF37}
+.areatab.on{background:#D4AF37;border-color:#D4AF37;color:#141518;font-weight:600}
+#areamap{height:340px;border-radius:14px;overflow:hidden;border:1px solid #2E2F36;background:#17181C}
+#areamap>svg{display:block;width:100%;height:100%}
+.legend{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px;color:#D9DADF}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
 .chip{display:inline-flex;align-items:center;gap:8px;background:#26221A;color:#EBCB5E;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:500}
 .field{display:flex;flex-direction:column;gap:6px;min-width:0}
 .field label{font-size:14px;font-weight:600;color:#C9CBD1}
@@ -86,7 +97,16 @@ form.card:hover{transform:none;border-color:#2E2F36;box-shadow:none}
 @media (max-width:600px){.grid4{grid-template-columns:1fr}.price{font-size:30px}}
 </style>
 
-<style>html{scroll-behavior:smooth}</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>html{scroll-behavior:smooth}
+#areamap .leaflet-container{height:100%;width:100%;background:#17181C;font-family:Inter,system-ui,sans-serif}
+#areamap .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) grayscale(.55) brightness(.92) contrast(.88)}
+.leaflet-tooltip.citylbl{background:transparent;border:0;box-shadow:none;color:#F4F3EE;font-weight:600;font-size:12px;text-shadow:0 1px 3px #000,0 0 6px #000;padding:0}
+.leaflet-tooltip.citylbl::before{display:none}
+.leaflet-control-attribution{background:rgba(14,14,16,.7)!important;color:#A4A6AE!important;font-size:10px}
+.leaflet-control-attribution a{color:#C9CBD1!important}
+.leaflet-bar a{background:#1B1C21;color:#F4F3EE;border-bottom-color:#2E2F36}
+.leaflet-bar a:hover{background:#26272D;color:#D4AF37}</style>
 </head>
 <body>
 <div style="width: 100%; min-height: 100px; box-sizing: border-box; display: flex; flex-direction: column;">
@@ -146,7 +166,7 @@ form.card:hover{transform:none;border-color:#2E2F36;box-shadow:none}
             <span class="bigprice">$165</span>
             <span style="font-size: 13px; color: #A4A6AE;">price depends on vehicle size</span>
           </div>
-          <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: #D9DADF;">
+          <ul class="ul" style="color: #D9DADF;">
             <li>Foam bath and hand wash, wheels, tires and tire shine</li>
             <li>Thorough vacuum: seats, carpet, trunk, mats</li>
             <li>Dash, doors, console and vents scrubbed clean</li>
@@ -223,7 +243,7 @@ form.card:hover{transform:none;border-color:#2E2F36;box-shadow:none}
         </details>
         <div style="display: flex; flex-direction: column; gap: 8px;">
           <span class="from">What's included</span>
-          <ul class="ul"><li>Everything in the Premium Exterior Wash</li><li>Everything in the Interior Detail</li><li>Before and after photos sent to you</li></ul>
+          <ul class="ul"><li>All Interior + Exterior Services Combined</li></ul>
         </div>
         <span style="font-size: 14px; color: #A4A6AE;">About 4 hours</span>
       </article>
@@ -238,7 +258,7 @@ form.card:hover{transform:none;border-color:#2E2F36;box-shadow:none}
         <div class="tile"><span>Extra-Dirty Interior<small>sand, spills, heavy use</small></span><strong>$35+</strong></div>
         <div class="tile"><span>Bug &amp; Tar Removal</span><strong>$15</strong></div>
       </div>
-      <span style="font-size: 14px; color: #A4A6AE;"><strong>Good to know:</strong> service within about 15 miles of southeast Greensboro is included; farther out adds a $15 trip fee. Prices include NC sales tax — nothing is added at the end.</span>
+      <span style="font-size: 14px; color: #A4A6AE;"><strong>Good to know:</strong> no travel fee within about 15 miles of southeast Greensboro; 15–25 miles adds a $30 travel fee. Prices include NC sales tax — nothing is added at the end.</span>
     </div>
   </div>
 </section>
@@ -295,20 +315,18 @@ form.card:hover{transform:none;border-color:#2E2F36;box-shadow:none}
       </div>
       <div id="area" style="display: flex; flex-direction: column; gap: 16px; min-width: 0;">
         <span class="eyebrow" style="color: #D4AF37;">Service area</span>
-        <h2 style="font-size: 36px; font-weight: 700; letter-spacing: -0.02em; color: #F4F3EE;">Greensboro and the neighborhoods around it.</h2>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <span class="chip" style="background: #141519; color: #F4F3EE; border: 1px solid #3B3C43;">Greensboro</span>
-          <span class="chip" style="background: #141519; color: #F4F3EE; border: 1px solid #3B3C43;">Jamestown</span>
-          <span class="chip" style="background: #141519; color: #F4F3EE; border: 1px solid #3B3C43;">Pleasant Garden</span>
-          <span class="chip" style="background: #141519; color: #F4F3EE; border: 1px solid #3B3C43;">High Point</span>
-        </div>
-        <p style="margin: 0; color: #D9DADF;">Home base is southeast Greensboro (27406). Anywhere within about 15 miles is included; farther out adds a $15 trip fee — just ask.</p>
+        <h2 style="font-size: 36px; font-weight: 700; letter-spacing: -0.02em; color: #F4F3EE;">Greensboro and the towns around it.</h2>
+        <p style="margin: 0; color: #D9DADF;">Pick your city to see it on the map.</p>
+        <div class="areatabs"><button type="button" class="areatab on" data-lat="36.01" data-lng="-79.78" data-zoom="9" data-note="No travel fee within about 15 miles of southeast Greensboro. From 15 to 25 miles there is a $30 travel fee.">Whole area</button><button type="button" class="areatab" data-lat="36.0726" data-lng="-79.792" data-zoom="11" data-note="Greensboro: no travel fee anywhere in the city.">Greensboro</button><button type="button" class="areatab" data-lat="35.9943" data-lng="-79.9353" data-zoom="12" data-note="Jamestown: no travel fee.">Jamestown</button><button type="button" class="areatab" data-lat="35.9621" data-lng="-79.7623" data-zoom="12" data-note="Pleasant Garden: no travel fee.">Pleasant Garden</button><button type="button" class="areatab" data-lat="35.9557" data-lng="-80.0053" data-zoom="11" data-note="High Point: no travel fee.">High Point</button><button type="button" class="areatab" data-lat="36.05" data-lng="-79.8" data-zoom="9" data-note="Kernersville, Burlington, Thomasville, Oak Ridge and Summerfield: $30 travel fee. Beyond 25 miles, text us first.">Farther out</button></div>
+        <div id="areamap"><svg viewBox="0 0 560 340" role="img" aria-label="Service area map: no travel fee within about 15 miles of southeast Greensboro, 30 dollar travel fee from 15 to 25 miles"><rect width="560" height="340" fill="#17181C"></rect><circle cx="280" cy="170" r="150" fill="#C0392B" fill-opacity="0.22" stroke="#E0584A" stroke-width="2"></circle><circle cx="280" cy="170" r="90" fill="#17181C"></circle><circle cx="280" cy="170" r="90" fill="#2E9E5B" fill-opacity="0.30" stroke="#3CCB78" stroke-width="2"></circle><circle cx="276" cy="144" r="4" fill="#F4F3EE"></circle><text x="276" y="160" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#F4F3EE">Greensboro</text><circle cx="228" cy="176" r="4" fill="#F4F3EE"></circle><text x="228" y="192" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#F4F3EE">Jamestown</text><circle cx="204" cy="192" r="4" fill="#F4F3EE"></circle><text x="204" y="208" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#F4F3EE">High Point</text><circle cx="286" cy="190" r="4" fill="#F4F3EE"></circle><text x="294" y="194" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#F4F3EE">Pleasant Garden</text><circle cx="183" cy="124" r="4" fill="#E7C9C4"></circle><text x="183" y="140" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#E7C9C4">Kernersville</text><circle cx="394" cy="134" r="4" fill="#E7C9C4"></circle><text x="394" y="150" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#E7C9C4">Burlington</text><circle cx="179" cy="224" r="4" fill="#E7C9C4"></circle><text x="179" y="240" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#E7C9C4">Thomasville</text><circle cx="209" cy="104" r="4" fill="#E7C9C4"></circle><text x="209" y="120" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#E7C9C4">Oak Ridge</text><circle cx="240" cy="87" r="4" fill="#E7C9C4"></circle><text x="240" y="103" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#E7C9C4">Summerfield</text></svg></div>
+        <div class="legend"><span><i style="background: #2E9E5B;"></i>No travel fee</span><span><i style="background: #C0392B;"></i>$30 travel fee</span><span><i style="background: #6B6E76;"></i>Farther: text us</span></div>
+        <p id="areanote" style="margin: 0; color: #D9DADF;">No travel fee within about 15 miles of southeast Greensboro. From 15 to 25 miles there is a $30 travel fee.</p>
         <div style="background: #1B1C21; border: 1px solid #2E2F36; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px;">
           <strong style="color: #D4AF37;">Hours</strong>
           <div style="display: flex; justify-content: space-between; gap: 12px; color: #D9DADF;"><span>Monday – Friday</span><span style="font-variant-numeric: tabular-nums;">10:00 am – 5:00 pm</span></div>
           <div style="display: flex; justify-content: space-between; gap: 12px; color: #D9DADF;"><span>Saturday</span><span style="font-variant-numeric: tabular-nums;">9:00 am – 5:00 pm</span></div>
           <div style="display: flex; justify-content: space-between; gap: 12px; color: #D9DADF;"><span>Sunday</span><span>Closed</span></div>
-          <span style="font-size: 14px; color: #A4A6AE;">Rain or below 40°F: we reschedule for free.</span>
+          <span style="font-size: 14px; color: #A4A6AE;">Steady rain that would keep the car from drying? We reschedule for free.</span>
         </div>
       </div>
     </div>
@@ -363,7 +381,7 @@ form.card:hover{transform:none;border-color:#2E2F36;box-shadow:none}
       <div class="faq"><h3>What do you need from me?</h3><p>An outdoor power outlet and a water spigot within about 50 feet of the car. No spigot? We can do a rinseless wash instead — same price.</p></div>
       <div class="faq"><h3>How do I pay?</h3><p>After you've checked the car: Zelle, Cash App or cash. Prices include NC sales tax; nothing is added on top.</p></div>
       <div class="faq"><h3>Who will be working on my car?</h3><p>The owner, Erkan — he is 16, holds a North Carolina driver's license and does every job himself. Temiz Car Cleaning is a registered North Carolina business, and a parent is involved in the business and available on request.</p></div>
-      <div class="faq"><h3>What about rain?</h3><p>Light rain is fine for interiors. For exteriors we reschedule, free, to the next dry slot.</p></div>
+      <div class="faq"><h3>What about rain?</h3><p>Light rain or drizzle doesn't stop us. If steady rain would keep the car from drying properly, we move you to the next open slot at no charge.</p></div>
       <div class="faq"><h3>Can you do more than one car?</h3><p>Yes. Mention it when you book and we block out the extra time.</p></div>
       <div class="faq"><h3>Is my BMW or Tesla safe with you?</h3><p>Yes. Paint-safe method on every car: pH-neutral shampoo, two buckets with grit guards, a clean microfiber for every area, nothing harsh on trim or screens. Every product is tested on a hidden spot first, and you get photos before and after.</p></div>
       <div class="faq"><h3>Do you polish or remove scratches?</h3><p>No. We clean; we don't polish, clay or do paint correction. That is exactly how we keep your paint safe.</p></div>
@@ -399,5 +417,37 @@ form.card:hover{transform:none;border-color:#2E2F36;box-shadow:none}
 
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){
+  var el=document.getElementById('areamap'), note=document.getElementById('areanote');
+  var tabs=[].slice.call(document.querySelectorAll('.areatab')), map=null;
+  if(el && window.L){
+    try{
+      var C=[36.01,-79.78], MI=1609.34;
+      el.innerHTML='';
+      map=L.map(el,{scrollWheelZoom:false,zoomControl:true}).setView(C,9);
+      map.attributionControl.setPrefix(false);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:15,
+        attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+      L.circle(C,{radius:25*MI,color:'#E0584A',weight:2,fillColor:'#C0392B',fillOpacity:.18,interactive:false}).addTo(map);
+      L.circle(C,{radius:15*MI,color:'#3CCB78',weight:2,fillColor:'#2E9E5B',fillOpacity:.28,interactive:false}).addTo(map);
+      [['Greensboro',36.0726,-79.7920],['Jamestown',35.9943,-79.9353],['High Point',35.9557,-80.0053],['Pleasant Garden',35.9621,-79.7623],
+       ['Kernersville',36.12,-80.07],['Burlington',36.096,-79.44],['Thomasville',35.88,-80.08],['Oak Ridge',36.17,-79.99],['Summerfield',36.21,-79.90]
+      ].forEach(function(c){
+        L.circleMarker([c[1],c[2]],{radius:5,color:'#0E0E10',weight:1.5,fillColor:'#F4F3EE',fillOpacity:1,interactive:false}).addTo(map)
+          .bindTooltip(c[0],{permanent:true,direction:'bottom',offset:[0,6],className:'citylbl'});
+      });
+    }catch(e){ map=null; }
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.classList.remove('on')}); t.classList.add('on');
+      if(note) note.textContent=t.getAttribute('data-note');
+      if(map) map.flyTo([+t.getAttribute('data-lat'),+t.getAttribute('data-lng')],+t.getAttribute('data-zoom'),{duration:.8});
+    });
+  });
+})();
+</script>
 </body>
 </html>
