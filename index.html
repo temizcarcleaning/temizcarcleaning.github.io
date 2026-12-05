@@ -47,7 +47,7 @@ h1,h2,h3{font-family:Poppins,Inter,system-ui,sans-serif;margin:0;text-wrap:balan
 .areatab{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #3B3C43;background:#141519;color:#F4F3EE;font:inherit;font-size:15px;font-weight:500;cursor:pointer;transition:transform .2s ease,border-color .2s ease,background-color .2s ease,color .2s ease}
 .areatab:hover{transform:translateY(-2px);border-color:#D4AF37}
 .areatab.on{background:#D4AF37;border-color:#D4AF37;color:#141518;font-weight:600}
-#areamap{height:340px;border-radius:14px;overflow:hidden;border:1px solid #2E2F36;background:#17181C}
+#areamap{height:460px;border-radius:14px;overflow:hidden;border:1px solid #2E2F36;background:#17181C}
 #areamap>svg{display:block;width:100%;height:100%}
 .legend{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px;color:#D9DADF}
 .legend span{display:inline-flex;align-items:center;gap:8px}
@@ -63,7 +63,13 @@ h1,h2,h3{font-family:Poppins,Inter,system-ui,sans-serif;margin:0;text-wrap:balan
 .step{display:flex;gap:16px;align-items:flex-start;min-width:0}
 .stepnum{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:#D4AF37;color:#141518;font-family:Poppins,sans-serif;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center}
 .photo{aspect-ratio:4/3;max-width:100%;border-radius:12px;background:#1B1C21;border:1.5px dashed #3B3C43;display:flex;align-items:center;justify-content:center;text-align:center;color:#9A9CA4;font-size:14px;padding:16px;box-sizing:border-box}
-.footcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.footcols{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:32px}
+.footlist{display:flex;flex-direction:column;gap:10px;font-size:15px;color:#C9CBD1;min-width:0}
+.footlist strong{color:#F4F3EE;font-family:Poppins,Inter,sans-serif;font-size:17px;margin-bottom:4px}
+.footlist a{color:#C9CBD1;text-decoration:none;transition:color .2s ease,transform .2s ease;display:inline-block;width:fit-content}
+.footlist a:hover{color:#D4AF37;transform:translateX(3px)}
+.social{display:inline-flex!important;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid #3B3C43;border-radius:999px;background:#17181C;transition:color .2s ease,border-color .2s ease,transform .2s ease,background-color .2s ease}
+.social:hover{color:#D4AF37!important;border-color:#D4AF37;transform:translateY(-2px)!important}
 .from{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#A4A6AE}
 .bigprice{font-family:Poppins,Inter,sans-serif;font-weight:700;font-size:44px;line-height:1;color:#D4AF37;font-variant-numeric:tabular-nums}
 .sizes{display:flex;flex-direction:column;border-top:1px solid #2E2F36;margin-top:14px}
@@ -94,7 +100,7 @@ details.pricer:not([open]) .lbl-open{display:none}
 form.card:hover{transform:none;border-color:#2E2F36;box-shadow:none}
 @media (prefers-reduced-motion:reduce){.card,.lift,.tile,.chip,.btn,.photo,.stepnum,.navlinks a{transition:none}.card:hover,.lift:hover,.tile:hover,.btn:hover,.chip:hover,.photo:hover,.step:hover .stepnum,.navlinks a:hover{transform:none}}
 @media (max-width:900px){.hero,.grid3,.grid2,.grid4,.footcols,.addons,.tiles{grid-template-columns:1fr}.hero{padding-block:36px 44px;gap:32px}.navlinks{display:none}}
-@media (max-width:600px){.grid4{grid-template-columns:1fr}.price{font-size:30px}}
+@media (max-width:600px){.grid4{grid-template-columns:1fr}.price{font-size:30px}#areamap{height:340px}}
 </style>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -107,8 +113,19 @@ form.card:hover{transform:none;border-color:#2E2F36;box-shadow:none}
 .leaflet-control-attribution a{color:#C9CBD1!important}
 .leaflet-bar a{background:#1B1C21;color:#F4F3EE;border-bottom-color:#2E2F36}
 .leaflet-bar a:hover{background:#26272D;color:#D4AF37}</style>
+<style>
+.dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:2000;display:flex;flex-direction:column;gap:6px}
+.dots a{position:relative;display:flex;align-items:center;justify-content:center;width:24px;height:24px;text-decoration:none}
+.dots a::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid #6B6E76;background:rgba(14,14,16,.6);transition:transform .2s ease,background-color .2s ease,border-color .2s ease}
+.dots a:hover::before,.dots a:focus-visible::before{border-color:#D4AF37;transform:scale(1.3)}
+.dots a.on::before{background:#D4AF37;border-color:#D4AF37;transform:scale(1.25)}
+.dots a span{position:absolute;right:30px;white-space:nowrap;background:#1B1C21;border:1px solid #2E2F36;color:#F4F3EE;font-size:13px;font-weight:500;padding:5px 10px;border-radius:8px;opacity:0;pointer-events:none;transform:translateX(6px);transition:opacity .2s ease,transform .2s ease}
+.dots a:hover span,.dots a:focus-visible span{opacity:1;transform:translateX(0)}
+@media (max-width:900px){.dots{display:none}}
+</style>
 </head>
 <body>
+<nav class="dots" aria-label="Page sections"><a href="#top" aria-label="Home"><span>Home</span></a><a href="#services" aria-label="Services"><span>Services</span></a><a href="#extras" aria-label="Add-ons"><span>Add-ons</span></a><a href="#area" aria-label="Service Area"><span>Service Area</span></a><a href="#work" aria-label="Before & After"><span>Before &amp; After</span></a><a href="#about" aria-label="About"><span>About</span></a><a href="#how" aria-label="How It Works"><span>How It Works</span></a><a href="#book" aria-label="Book"><span>Book</span></a><a href="#faq" aria-label="FAQ"><span>FAQ</span></a></nav>
 <div style="width: 100%; min-height: 100px; box-sizing: border-box; display: flex; flex-direction: column;">
 
 <!-- Top bar -->
@@ -123,9 +140,10 @@ form.card:hover{transform:none;border-color:#2E2F36;box-shadow:none}
         </span>
       </a>
       <div class="navlinks">
-        <a href="#services">Services &amp; prices</a>
-        <a href="#how">How it works</a>
+        <a href="#services">Services</a>
+        <a href="#extras">Add-ons</a>
         <a href="#area">Service area</a>
+        <a href="#work">Before &amp; after</a>
         <a href="#about">About</a>
         <a href="#faq">FAQ</a>
       </div>
@@ -249,8 +267,17 @@ form.card:hover{transform:none;border-color:#2E2F36;box-shadow:none}
       </article>
     </div>
 
-    <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 12px;">
-      <h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.01em;">Extra services</h3>
+  </div>
+</section>
+
+<!-- Add-ons -->
+<section id="extras" style="background: #0E0E10; padding-block: 72px; border-top: 1px solid #2B2C32; border-bottom: 1px solid #2B2C32;">
+  <div class="wrap" style="display: flex; flex-direction: column; gap: 24px;">
+    <div style="display: flex; flex-direction: column; gap: 10px; max-width: 40em;">
+      <span class="eyebrow">Add-ons</span>
+      <h2 style="font-size: 38px; font-weight: 700; letter-spacing: -0.02em;">Extra services</h2>
+      <p style="margin: 0; color: #C9CBD1;">Add any of these to a package when you book.</p>
+    </div>
       <div class="tiles">
         <div class="tile"><span>Carpet &amp; Seat Shampoo<small>carpets, mats and cloth seats</small></span><strong>$60</strong></div>
         <div class="tile"><span>Ceramic Spray Sealant<small>about 3 months of shine and beading</small></span><strong>$40</strong></div>
@@ -259,12 +286,56 @@ form.card:hover{transform:none;border-color:#2E2F36;box-shadow:none}
         <div class="tile"><span>Bug &amp; Tar Removal</span><strong>$15</strong></div>
       </div>
       <span style="font-size: 14px; color: #A4A6AE;"><strong>Good to know:</strong> no travel fee within about 15 miles of southeast Greensboro; 15–25 miles adds a $30 travel fee. Prices include NC sales tax — nothing is added at the end.</span>
+  </div>
+</section>
+
+<!-- Service area -->
+<section id="area" style="background: #26272D; color: #F4F3EE; padding-block: 72px;">
+  <div class="wrap" style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-direction: column; gap: 10px; max-width: 40em;">
+      <span class="eyebrow">Service area</span>
+      <h2 style="font-size: 38px; font-weight: 700; letter-spacing: -0.02em; color: #F4F3EE;">Greensboro and the towns around it.</h2>
+      <p style="margin: 0; color: #D9DADF;">Pick your city to see it on the map.</p>
+    </div>
+    <div class="areatabs"><button type="button" class="areatab on" data-lat="36.01" data-lng="-79.78" data-zoom="9" data-note="No travel fee within about 15 miles of southeast Greensboro. From 15 to 25 miles there is a $30 travel fee.">Whole area</button><button type="button" class="areatab" data-lat="36.0726" data-lng="-79.792" data-zoom="11" data-note="Greensboro: no travel fee anywhere in the city.">Greensboro</button><button type="button" class="areatab" data-lat="35.9943" data-lng="-79.9353" data-zoom="12" data-note="Jamestown: no travel fee.">Jamestown</button><button type="button" class="areatab" data-lat="35.9621" data-lng="-79.7623" data-zoom="12" data-note="Pleasant Garden: no travel fee.">Pleasant Garden</button><button type="button" class="areatab" data-lat="35.9557" data-lng="-80.0053" data-zoom="11" data-note="High Point: no travel fee.">High Point</button><button type="button" class="areatab" data-lat="36.05" data-lng="-79.8" data-zoom="9" data-note="Kernersville, Burlington, Thomasville, Oak Ridge and Summerfield: $30 travel fee. Beyond 25 miles, text us first.">Farther out</button></div>
+    <div id="areamap"><svg viewBox="0 0 560 340" role="img" aria-label="Service area map: no travel fee within about 15 miles of southeast Greensboro, 30 dollar travel fee from 15 to 25 miles"><rect width="560" height="340" fill="#17181C"></rect><circle cx="280" cy="170" r="150" fill="#C0392B" fill-opacity="0.22" stroke="#E0584A" stroke-width="2"></circle><circle cx="280" cy="170" r="90" fill="#17181C"></circle><circle cx="280" cy="170" r="90" fill="#2E9E5B" fill-opacity="0.30" stroke="#3CCB78" stroke-width="2"></circle><circle cx="276" cy="144" r="4" fill="#F4F3EE"></circle><text x="276" y="160" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#F4F3EE">Greensboro</text><circle cx="228" cy="176" r="4" fill="#F4F3EE"></circle><text x="228" y="192" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#F4F3EE">Jamestown</text><circle cx="204" cy="192" r="4" fill="#F4F3EE"></circle><text x="204" y="208" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#F4F3EE">High Point</text><circle cx="286" cy="190" r="4" fill="#F4F3EE"></circle><text x="294" y="194" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#F4F3EE">Pleasant Garden</text><circle cx="183" cy="124" r="4" fill="#E7C9C4"></circle><text x="183" y="140" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#E7C9C4">Kernersville</text><circle cx="394" cy="134" r="4" fill="#E7C9C4"></circle><text x="394" y="150" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#E7C9C4">Burlington</text><circle cx="179" cy="224" r="4" fill="#E7C9C4"></circle><text x="179" y="240" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#E7C9C4">Thomasville</text><circle cx="209" cy="104" r="4" fill="#E7C9C4"></circle><text x="209" y="120" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#E7C9C4">Oak Ridge</text><circle cx="240" cy="87" r="4" fill="#E7C9C4"></circle><text x="240" y="103" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#E7C9C4">Summerfield</text></svg></div>
+    <div class="legend"><span><i style="background: #2E9E5B;"></i>No travel fee</span><span><i style="background: #C0392B;"></i>$30 travel fee</span><span><i style="background: #6B6E76;"></i>Farther: text us</span></div>
+    <p id="areanote" style="margin: 0; color: #D9DADF;">No travel fee within about 15 miles of southeast Greensboro. From 15 to 25 miles there is a $30 travel fee.</p>
+  </div>
+</section>
+
+<!-- Before / after -->
+<section id="work" style="padding-block: 72px;">
+  <div class="wrap" style="display: flex; flex-direction: column; gap: 28px;">
+    <div style="display: flex; flex-direction: column; gap: 10px; max-width: 40em;">
+      <span class="eyebrow">Recent work</span>
+      <h2 style="font-size: 38px; font-weight: 700; letter-spacing: -0.02em;">Before and after, every single job.</h2>
+      <p style="margin: 0; color: #C9CBD1;">Photos from the first Greensboro jobs go here as soon as they are done — one pair per car.</p>
+    </div>
+    <div class="grid3">
+      <div class="photo">Before / after photo 1<br>(first job – coming December)</div>
+      <div class="photo">Before / after photo 2</div>
+      <div class="photo">Before / after photo 3</div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" style="background: #0E0E10; color: #F4F3EE; padding-block: 72px; border-top: 1px solid #2B2C32;">
+  <div class="wrap">
+    <div class="grid2" style="align-items: center;">
+      <div style="display: flex; flex-direction: column; gap: 16px; min-width: 0;">
+        <span class="eyebrow">About</span>
+        <h2 style="font-size: 36px; font-weight: 700; letter-spacing: -0.02em; color: #F4F3EE;">Owner-operated. Every car gets the same standard.</h2>
+        <p style="margin: 0; color: #D9DADF; font-size: 17px;">Temiz Car Cleaning is a mobile detailing service based in southeast Greensboro. The owner, Erkan, does every job personally, with a paint-safe process on every car: pH-neutral shampoo, two buckets with grit guards, a fresh microfiber for each area, and nothing harsh on trim or screens. The work is done in a set order, never rushed, and you receive before-and-after photos when it's finished. "Temiz" means clean in Turkish — that is the standard every car leaves with.</p>
+      </div>
+      <div class="photo" style="aspect-ratio: 16/9; background: #1B1C21; border-color: #3B3C43; color: #9A9CA4;">Photo of the owner with the mobile setup</div>
     </div>
   </div>
 </section>
 
 <!-- How it works -->
-<section id="how" style="background: #0E0E10; padding-block: 72px; border-top: 1px solid #2B2C32; border-bottom: 1px solid #2B2C32;">
+<section id="how" style="padding-block: 72px;">
   <div class="wrap" style="display: flex; flex-direction: column; gap: 32px;">
     <div style="display: flex; flex-direction: column; gap: 10px; max-width: 40em;">
       <span class="eyebrow">How it works</span>
@@ -287,54 +358,8 @@ form.card:hover{transform:none;border-color:#2E2F36;box-shadow:none}
   </div>
 </section>
 
-<!-- Before / after -->
-<section id="work" style="padding-block: 72px;">
-  <div class="wrap" style="display: flex; flex-direction: column; gap: 28px;">
-    <div style="display: flex; flex-direction: column; gap: 10px; max-width: 40em;">
-      <span class="eyebrow">Recent work</span>
-      <h2 style="font-size: 38px; font-weight: 700; letter-spacing: -0.02em;">Before and after, every single job.</h2>
-      <p style="margin: 0; color: #C9CBD1;">Photos from the first Greensboro jobs go here as soon as they are done — one pair per car.</p>
-    </div>
-    <div class="grid3">
-      <div class="photo">Before / after photo 1<br>(first job – coming December)</div>
-      <div class="photo">Before / after photo 2</div>
-      <div class="photo">Before / after photo 3</div>
-    </div>
-  </div>
-</section>
-
-<!-- About + Area -->
-<section id="about" style="background: #26272D; color: #F4F3EE; padding-block: 72px;">
-  <div class="wrap">
-    <div class="grid2">
-      <div style="display: flex; flex-direction: column; gap: 16px; min-width: 0;">
-        <span class="eyebrow" style="color: #D4AF37;">About</span>
-        <h2 style="font-size: 36px; font-weight: 700; letter-spacing: -0.02em; color: #F4F3EE;">Owner-operated. Every car gets the same standard.</h2>
-        <p style="margin: 0; color: #D9DADF; font-size: 17px;">Temiz Car Cleaning is a mobile detailing service based in southeast Greensboro. The owner, Erkan, does every job personally, with a paint-safe process on every car: pH-neutral shampoo, two buckets with grit guards, a fresh microfiber for each area, and nothing harsh on trim or screens. The work is done in a set order, never rushed, and you receive before-and-after photos when it's finished. "Temiz" means clean in Turkish — that is the standard every car leaves with.</p>
-        <div class="photo" style="aspect-ratio: 16/9; background: #1B1C21; border-color: #3B3C43; color: #9A9CA4;">Photo of the owner with the mobile setup</div>
-      </div>
-      <div id="area" style="display: flex; flex-direction: column; gap: 16px; min-width: 0;">
-        <span class="eyebrow" style="color: #D4AF37;">Service area</span>
-        <h2 style="font-size: 36px; font-weight: 700; letter-spacing: -0.02em; color: #F4F3EE;">Greensboro and the towns around it.</h2>
-        <p style="margin: 0; color: #D9DADF;">Pick your city to see it on the map.</p>
-        <div class="areatabs"><button type="button" class="areatab on" data-lat="36.01" data-lng="-79.78" data-zoom="9" data-note="No travel fee within about 15 miles of southeast Greensboro. From 15 to 25 miles there is a $30 travel fee.">Whole area</button><button type="button" class="areatab" data-lat="36.0726" data-lng="-79.792" data-zoom="11" data-note="Greensboro: no travel fee anywhere in the city.">Greensboro</button><button type="button" class="areatab" data-lat="35.9943" data-lng="-79.9353" data-zoom="12" data-note="Jamestown: no travel fee.">Jamestown</button><button type="button" class="areatab" data-lat="35.9621" data-lng="-79.7623" data-zoom="12" data-note="Pleasant Garden: no travel fee.">Pleasant Garden</button><button type="button" class="areatab" data-lat="35.9557" data-lng="-80.0053" data-zoom="11" data-note="High Point: no travel fee.">High Point</button><button type="button" class="areatab" data-lat="36.05" data-lng="-79.8" data-zoom="9" data-note="Kernersville, Burlington, Thomasville, Oak Ridge and Summerfield: $30 travel fee. Beyond 25 miles, text us first.">Farther out</button></div>
-        <div id="areamap"><svg viewBox="0 0 560 340" role="img" aria-label="Service area map: no travel fee within about 15 miles of southeast Greensboro, 30 dollar travel fee from 15 to 25 miles"><rect width="560" height="340" fill="#17181C"></rect><circle cx="280" cy="170" r="150" fill="#C0392B" fill-opacity="0.22" stroke="#E0584A" stroke-width="2"></circle><circle cx="280" cy="170" r="90" fill="#17181C"></circle><circle cx="280" cy="170" r="90" fill="#2E9E5B" fill-opacity="0.30" stroke="#3CCB78" stroke-width="2"></circle><circle cx="276" cy="144" r="4" fill="#F4F3EE"></circle><text x="276" y="160" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#F4F3EE">Greensboro</text><circle cx="228" cy="176" r="4" fill="#F4F3EE"></circle><text x="228" y="192" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#F4F3EE">Jamestown</text><circle cx="204" cy="192" r="4" fill="#F4F3EE"></circle><text x="204" y="208" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#F4F3EE">High Point</text><circle cx="286" cy="190" r="4" fill="#F4F3EE"></circle><text x="294" y="194" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#F4F3EE">Pleasant Garden</text><circle cx="183" cy="124" r="4" fill="#E7C9C4"></circle><text x="183" y="140" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#E7C9C4">Kernersville</text><circle cx="394" cy="134" r="4" fill="#E7C9C4"></circle><text x="394" y="150" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#E7C9C4">Burlington</text><circle cx="179" cy="224" r="4" fill="#E7C9C4"></circle><text x="179" y="240" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#E7C9C4">Thomasville</text><circle cx="209" cy="104" r="4" fill="#E7C9C4"></circle><text x="209" y="120" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#E7C9C4">Oak Ridge</text><circle cx="240" cy="87" r="4" fill="#E7C9C4"></circle><text x="240" y="103" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#E7C9C4">Summerfield</text></svg></div>
-        <div class="legend"><span><i style="background: #2E9E5B;"></i>No travel fee</span><span><i style="background: #C0392B;"></i>$30 travel fee</span><span><i style="background: #6B6E76;"></i>Farther: text us</span></div>
-        <p id="areanote" style="margin: 0; color: #D9DADF;">No travel fee within about 15 miles of southeast Greensboro. From 15 to 25 miles there is a $30 travel fee.</p>
-        <div style="background: #1B1C21; border: 1px solid #2E2F36; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px;">
-          <strong style="color: #D4AF37;">Hours</strong>
-          <div style="display: flex; justify-content: space-between; gap: 12px; color: #D9DADF;"><span>Monday – Friday</span><span style="font-variant-numeric: tabular-nums;">10:00 am – 5:00 pm</span></div>
-          <div style="display: flex; justify-content: space-between; gap: 12px; color: #D9DADF;"><span>Saturday</span><span style="font-variant-numeric: tabular-nums;">9:00 am – 5:00 pm</span></div>
-          <div style="display: flex; justify-content: space-between; gap: 12px; color: #D9DADF;"><span>Sunday</span><span>Closed</span></div>
-          <span style="font-size: 14px; color: #A4A6AE;">Steady rain that would keep the car from drying? We reschedule for free.</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- Booking -->
-<section id="book" style="padding-block: 72px; background: #0E0E10; border-bottom: 1px solid #2B2C32;">
+<section id="book" style="padding-block: 72px; background: #0E0E10; border-top: 1px solid #2B2C32; border-bottom: 1px solid #2B2C32;">
   <div class="wrap">
     <div class="grid2">
       <div style="display: flex; flex-direction: column; gap: 16px; min-width: 0;">
@@ -345,6 +370,13 @@ form.card:hover{transform:none;border-color:#2E2F36;box-shadow:none}
           <div style="display: flex; gap: 10px; align-items: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg><span><a href="sms:+13365057133" style="color: #C9CBD1; text-decoration: none;">(336) 505-7133</a> — text preferred</span></div>
           <div style="display: flex; gap: 10px; align-items: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 7L2 7"></path></svg><span>temizcarcleaning@gmail.com</span></div>
           <div style="display: flex; gap: 10px; align-items: center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle></svg><span>@temizcarcleaning on Instagram and TikTok</span></div>
+        </div>
+        <div style="background: #1B1C21; border: 1px solid #2E2F36; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px;">
+          <strong style="color: #D4AF37;">Hours</strong>
+          <div style="display: flex; justify-content: space-between; gap: 12px; color: #D9DADF;"><span>Monday – Friday</span><span style="font-variant-numeric: tabular-nums;">10:00 am – 5:00 pm</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 12px; color: #D9DADF;"><span>Saturday</span><span style="font-variant-numeric: tabular-nums;">9:00 am – 5:00 pm</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 12px; color: #D9DADF;"><span>Sunday</span><span>Closed</span></div>
+          <span style="font-size: 14px; color: #A4A6AE;">Steady rain that would keep the car from drying? We reschedule for free.</span>
         </div>
       </div>
       <form class="card" style="display: flex; flex-direction: column; gap: 16px; padding: 28px;">
@@ -390,28 +422,39 @@ form.card:hover{transform:none;border-color:#2E2F36;box-shadow:none}
 </section>
 
 <!-- Footer -->
-<footer style="background: #0E0E10; border-top: 1px solid #2B2C32; padding-block: 44px;">
+<footer style="background: #0E0E10; border-top: 1px solid #2B2C32; padding-block: 52px 36px;">
   <div class="wrap">
     <div class="footcols">
       <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0;">
-        <span style="font-family: Poppins, sans-serif; font-weight: 700; font-size: 20px; color: #D4AF37;">temiz <span style="font-size: 12px; letter-spacing: 0.18em; color: #F4F3EE;">CAR CLEANING</span></span>
-        <span style="color: #A4A6AE; font-size: 15px;">Mobile car detailing · Greensboro, NC. "Temiz" means clean in Turkish.</span>
-        <span style="color: #A4A6AE; font-size: 14px;">Owned and operated by the Baskurt family. Registered assumed business name, Guilford County.</span>
+        <span style="font-family: Poppins, sans-serif; font-weight: 700; font-size: 26px; color: #D4AF37; line-height: 1;">temiz <span style="font-size: 12px; letter-spacing: 0.18em; color: #F4F3EE;">CAR CLEANING</span></span>
+        <span style="color: #A4A6AE; font-size: 15px;">Mobile car detailing, right in your driveway.</span>
+        <span style="color: #85878F; font-size: 13px;">Greensboro, NC · "Temiz" means clean in Turkish.</span>
       </div>
-      <div style="display: flex; flex-direction: column; gap: 8px; color: #C9CBD1; font-size: 15px; min-width: 0;">
+      <div class="footlist">
         <strong>Contact</strong>
-        <span>(336) 505-7133 · text preferred</span>
-        <span>temizcarcleaning@gmail.com</span>
-        <span>@temizcarcleaning · Instagram, TikTok</span>
+        <a href="sms:+13365057133">(336) 505-7133</a>
+        <a href="mailto:temizcarcleaning@gmail.com">temizcarcleaning@gmail.com</a>
+        <span>Mon – Fri 10 am – 5 pm</span>
+        <span>Saturday 9 am – 5 pm</span>
       </div>
-      <div style="display: flex; flex-direction: column; gap: 8px; color: #C9CBD1; font-size: 15px; min-width: 0;">
-        <strong>Hours</strong>
-        <span>Mon – Fri 10:00 am – 5:00 pm</span>
-        <span>Saturday 9:00 am – 5:00 pm</span>
-        <span>Sunday closed</span>
+      <div class="footlist">
+        <strong>Links</strong>
+        <a href="#top">Home</a>
+        <a href="#services">Services</a>
+        <a href="#extras">Add-ons</a>
+        <a href="#area">Service Area</a>
+        <a href="#work">Before &amp; After</a>
+        <a href="#about">About</a>
+        <a href="#book">Book</a>
+      </div>
+      <div class="footlist">
+        <strong>Socials</strong>
+        <a class="social" href="https://www.tiktok.com/@temizcarcleaning" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l10-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="16" cy="16" r="3"></circle></svg><span>TikTok</span></a>
+        <a class="social" href="https://instagram.com/temizcarcleaning" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg><span>Instagram</span></a>
+        <a class="social" href="https://www.youtube.com/@temizcarcleaning" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M10 8.5v7l6-3.5z"></path></svg><span>YouTube</span></a>
       </div>
     </div>
-    <div style="margin-top: 28px; color: #85878F; font-size: 13px;">© 2026 Temiz Car Cleaning · temizcarcleaning.com</div>
+    <div style="margin-top: 32px; color: #85878F; font-size: 13px;">© 2026 Temiz Car Cleaning · temizcarcleaning.com · Registered assumed business name, Guilford County, NC</div>
   </div>
 </footer>
 
@@ -447,6 +490,16 @@ form.card:hover{transform:none;border-color:#2E2F36;box-shadow:none}
       if(map) map.flyTo([+t.getAttribute('data-lat'),+t.getAttribute('data-lng')],+t.getAttribute('data-zoom'),{duration:.8});
     });
   });
+})();
+</script>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.dots a'));
+  if(!links.length||!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}
+  })},{rootMargin:'-45% 0px -50% 0px'});
+  links.forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1)); if(t)io.observe(t)});
 })();
 </script>
 </body>
