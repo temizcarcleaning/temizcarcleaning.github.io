@@ -65,7 +65,24 @@ details.pricer:not([open]) .lbl-open{display:none}
 .addons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
 .addons div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid #2E2F36;color:#C9CBD1}
 .addons strong{color:#F4F3EE;font-variant-numeric:tabular-nums}
-@media (max-width:900px){.hero,.grid3,.grid2,.grid4,.footcols,.addons{grid-template-columns:1fr}.hero{padding-block:36px 44px;gap:32px}.navlinks{display:none}}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tile{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#1B1C21;border:1px solid #2E2F36;border-radius:12px;padding:20px 22px;font-weight:600;color:#F4F3EE;min-width:0}
+.tile small{display:block;font-weight:400;font-size:13px;color:#A4A6AE;margin-top:3px}
+.tile strong{color:#D4AF37;font-family:Poppins,Inter,sans-serif;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.card,.lift,.tile,.chip,.btn,.photo,.stepnum,.navlinks a,.faq h3{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,color .2s ease,background-color .2s ease}
+.card:hover,.lift:hover{transform:translateY(-5px);border-color:#D4AF37;box-shadow:0 14px 32px rgba(0,0,0,.5)}
+.tile:hover{transform:translateY(-4px);border-color:#D4AF37;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.btn:active{transform:translateY(0)}
+.chip:hover{transform:translateY(-2px)}
+.photo:hover{transform:scale(1.02);border-color:#D4AF37}
+.step:hover .stepnum{transform:scale(1.12)}
+.navlinks a{display:inline-block}
+.navlinks a:hover{transform:translateY(-1px)}
+.faq:hover h3{color:#D4AF37}
+form.card:hover{transform:none;border-color:#2E2F36;box-shadow:none}
+@media (prefers-reduced-motion:reduce){.card,.lift,.tile,.chip,.btn,.photo,.stepnum,.navlinks a{transition:none}.card:hover,.lift:hover,.tile:hover,.btn:hover,.chip:hover,.photo:hover,.step:hover .stepnum,.navlinks a:hover{transform:none}}
+@media (max-width:900px){.hero,.grid3,.grid2,.grid4,.footcols,.addons,.tiles{grid-template-columns:1fr}.hero{padding-block:36px 44px;gap:32px}.navlinks{display:none}}
 @media (max-width:600px){.grid4{grid-template-columns:1fr}.price{font-size:30px}}
 </style>
 
@@ -117,7 +134,7 @@ details.pricer:not([open]) .lbl-open{display:none}
       </div>
 
       <div style="display: flex; flex-direction: column; gap: 16px; min-width: 0;">
-        <div style="background: #1B1C21; border: 1.5px solid #D4AF37; border-radius: 18px; padding: 30px; color: #F4F3EE; display: flex; flex-direction: column; gap: 14px;">
+        <div class="lift" style="background: #1B1C21; border: 1.5px solid #D4AF37; border-radius: 18px; padding: 30px; color: #F4F3EE; display: flex; flex-direction: column; gap: 14px;">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
             <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #D4AF37;">Most booked</span>
             <span style="background: #D4AF37; color: #141518; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600;">Best value</span>
@@ -130,10 +147,10 @@ details.pricer:not([open]) .lbl-open{display:none}
             <span style="font-size: 13px; color: #A4A6AE;">price depends on vehicle size</span>
           </div>
           <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: #D9DADF;">
-            <li>Hand wash, wheels and tires, tire dressing</li>
-            <li>Full vacuum: seats, floor, trunk, mats</li>
-            <li>Dash, doors and console cleaned and protected</li>
-            <li>Windows inside and out</li>
+            <li>Foam bath and hand wash, wheels, tires and tire shine</li>
+            <li>Thorough vacuum: seats, carpet, trunk, mats</li>
+            <li>Dash, doors, console and vents scrubbed clean</li>
+            <li>Streak-free windows and mirrors, inside and out</li>
           </ul>
           <span style="font-size: 14px; color: #A4A6AE;">About 4 hours. Pay after you check the car.</span>
           <a href="#services" style="font-weight: 600; color: #D4AF37; text-decoration: none;">See prices by vehicle size ↓</a>
@@ -155,7 +172,7 @@ details.pricer:not([open]) .lbl-open{display:none}
     <div class="grid3">
       <article class="card" style="display: flex; flex-direction: column; gap: 14px;">
         <h3 style="font-size: 22px; font-weight: 700;">Premium Exterior Wash</h3>
-        <p style="margin: 0; color: #C9CBD1; font-size: 15px;">A proper hand wash, not a drive-through: paint-safe two-bucket method, wheels and tires done by hand.</p>
+        <p style="margin: 0; color: #C9CBD1; font-size: 15px;">A proper foam and hand wash, not a drive-through: paint-safe two-bucket method, wheels and tires done by hand.</p>
         <div style="display: flex; flex-direction: column; gap: 4px; margin-top: 4px;">
           <span class="from">Starting at</span>
           <span class="bigprice">$80</span>
@@ -168,13 +185,13 @@ details.pricer:not([open]) .lbl-open{display:none}
         </details>
         <div style="display: flex; flex-direction: column; gap: 8px;">
           <span class="from">What's included</span>
-          <ul class="ul"><li>Hand wash and hand dry</li><li>Wheels, tires and wheel wells cleaned</li><li>Tire dressing</li><li>Outside windows and mirrors</li></ul>
+          <ul class="ul"><li>Wheels, tires, exhaust tips and gas cap area cleaned</li><li>Pre-rinse, foam bath and two-bucket hand wash</li><li>Hand dry</li><li>Streak-free windows and mirrors</li><li>Tire shine and door jambs</li></ul>
         </div>
         <span style="font-size: 14px; color: #A4A6AE;">About 1–2 hours</span>
       </article>
       <article class="card" style="display: flex; flex-direction: column; gap: 14px;">
         <h3 style="font-size: 22px; font-weight: 700;">Interior Detail</h3>
-        <p style="margin: 0; color: #C9CBD1; font-size: 15px;">Seats, carpets, dash and doors cleaned and protected, so the inside looks and smells like it should.</p>
+        <p style="margin: 0; color: #C9CBD1; font-size: 15px;">Seats, carpets, dash and doors vacuumed and scrubbed clean, so the inside looks and smells like it should.</p>
         <div style="display: flex; flex-direction: column; gap: 4px; margin-top: 4px;">
           <span class="from">Starting at</span>
           <span class="bigprice">$105</span>
@@ -187,7 +204,7 @@ details.pricer:not([open]) .lbl-open{display:none}
         </details>
         <div style="display: flex; flex-direction: column; gap: 8px;">
           <span class="from">What's included</span>
-          <ul class="ul"><li>Full vacuum: seats, carpet, trunk, mats</li><li>Dash, console, doors and cup holders cleaned and protected</li><li>Door jambs</li><li>Inside windows, streak-free</li></ul>
+          <ul class="ul"><li>Thorough vacuum: seats, carpet, trunk, mats</li><li>Dash, console, doors and cup holders scrubbed clean</li><li>Vents, seams and tight spots detailed with brushes</li><li>Leather and vinyl seats wiped clean</li><li>Streak-free inside windows and mirrors</li></ul>
         </div>
         <span style="font-size: 14px; color: #A4A6AE;">About 1.5–2.5 hours</span>
       </article>
@@ -212,16 +229,16 @@ details.pricer:not([open]) .lbl-open{display:none}
       </article>
     </div>
 
-    <div class="card" style="display: flex; flex-direction: column; gap: 6px;">
-      <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 6px;">Add-ons</h3>
-      <div class="addons">
-        <div><span>Pet hair removal</span><strong>$30</strong></div>
-        <div><span>Ceramic spray sealant (3-month shine)</span><strong>$40</strong></div>
-        <div><span>Bug and tar removal</span><strong>$15</strong></div>
-        <div><span>Leather conditioning</span><strong>$25</strong></div>
-        <div><span>Extra-dirty interior (sand, spills, heavy use)</span><strong>$35+</strong></div>
+    <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 12px;">
+      <h3 style="font-size: 26px; font-weight: 700; letter-spacing: -0.01em;">Extra services</h3>
+      <div class="tiles">
+        <div class="tile"><span>Carpet &amp; Seat Shampoo<small>carpets, mats and cloth seats</small></span><strong>$60</strong></div>
+        <div class="tile"><span>Ceramic Spray Sealant<small>about 3 months of shine and beading</small></span><strong>$40</strong></div>
+        <div class="tile"><span>Pet Hair Removal</span><strong>$30</strong></div>
+        <div class="tile"><span>Extra-Dirty Interior<small>sand, spills, heavy use</small></span><strong>$35+</strong></div>
+        <div class="tile"><span>Bug &amp; Tar Removal</span><strong>$15</strong></div>
       </div>
-      <span style="font-size: 14px; color: #A4A6AE; margin-top: 12px;"><strong>Good to know:</strong> service within about 15 miles of southeast Greensboro is included; farther out adds a $15 trip fee. Prices include NC sales tax — nothing is added at the end.</span>
+      <span style="font-size: 14px; color: #A4A6AE;"><strong>Good to know:</strong> service within about 15 miles of southeast Greensboro is included; farther out adds a $15 trip fee. Prices include NC sales tax — nothing is added at the end.</span>
     </div>
   </div>
 </section>
@@ -324,7 +341,7 @@ details.pricer:not([open]) .lbl-open{display:none}
         </div>
         <div class="grid2" style="gap: 16px;">
           <div class="field"><label for="f-day">Preferred day</label><input id="f-day" name="day" type="text" placeholder="Saturday morning"></div>
-          <div class="field"><label for="f-addons">Add-ons</label><input id="f-addons" name="addons" type="text" placeholder="Pet hair, sealant…"></div>
+          <div class="field"><label for="f-addons">Add-ons</label><input id="f-addons" name="addons" type="text" placeholder="Shampoo, pet hair, sealant…"></div>
         </div>
         <div class="field"><label for="f-notes">Anything we should know?</label><textarea id="f-notes" name="notes" placeholder="Spigot is on the left side of the house. Dog hair in the back seat."></textarea></div>
         <a class="btn btn-primary" href="https://form.jotform.com/263358596996078" target="_blank" rel="noopener" style="width: 100%; box-sizing: border-box;">Request a time</a>
