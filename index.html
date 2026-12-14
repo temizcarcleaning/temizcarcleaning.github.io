@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#050506">
 <title>Temiz Car Cleaning – Mobile Car Detailing in Greensboro, NC</title>
 <meta name="description" content="Luxury mobile car detailing in Greensboro, Jamestown, Pleasant Garden and High Point. We come to your driveway. Premium Exterior Wash from $80, Full Detail from $165.">
-<link rel="icon" href="/favicon.ico?v=5" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=5">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=5">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5">
+<link rel="icon" href="/favicon.ico?v=6" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=6">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=6">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6">
 <link rel="canonical" href="https://temizcarcleaning.com/">
 <meta property="og:title" content="Temiz Car Cleaning – Mobile Car Detailing in Greensboro, NC">
 <meta property="og:description" content="We come to your driveway. Premium Exterior Wash from $80, Full Detail from $165. Before and after photos on every job.">
@@ -126,10 +126,8 @@ article.card{border-top:2px solid #7C3AED}
 #areanote,#extras .wrap>span{text-align:center}
 details.pricer:not([open]) summary{animation:pulse 2.4s ease-in-out infinite}
 details.pricer summary:hover{animation-play-state:paused}
-#services .card:nth-child(2) details.pricer summary{animation-delay:.35s}
-#services .card:nth-child(3) details.pricer summary{animation-delay:.7s}
-details.pricer summary{background:#7C3AED;border-color:#7C3AED;color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(196,181,253,.28)}
-details.pricer summary:hover{background:#8B5CF6;border-color:#8B5CF6;color:#FFFFFF}
+details.pricer summary{background:#241A47;border-color:#3F2F7A;color:#E9E2FF}
+details.pricer summary:hover{background:#2E2159;border-color:#6D45D9;color:#FFFFFF}
 details.pricer[open] summary{background:transparent;border-color:#4A4B53;color:#DCDEE3;box-shadow:none}
 .logo-spark2{transform-box:fill-box;transform-origin:center}
 @keyframes flare{0%,66%{transform:scale(1) rotate(0deg)}83%{transform:scale(1.42) rotate(45deg)}100%{transform:scale(1) rotate(90deg)}}
@@ -141,6 +139,8 @@ details.pricer[open] summary{background:transparent;border-color:#4A4B53;color:#
 .logo .logo-glow{animation:glowIn 1s ease 2.2s both,breathe 4.6s ease-in-out 3.2s infinite}
 .logo-mini .logo-spark{animation:flare 4.6s ease-in-out 1s infinite}
 @media (prefers-reduced-motion:reduce){.logo .logo-spark2,.logo-mini .logo-spark{animation:none!important}}
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:900px){.tiles{grid-template-columns:1fr}}
 .zipcheck{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 auto;width:100%;max-width:420px}
 .zipcheck label{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#C4B5FD}
 .ziprow{display:flex;gap:10px;width:100%}
@@ -295,7 +295,7 @@ details.pricer[open] summary{background:transparent;border-color:#4A4B53;color:#
         </details>
         <div style="display: flex; flex-direction: column; gap: 8px;">
           <span class="from">What's included</span>
-          <ul class="ul"><li>Wheels, tires, exhaust tips and gas cap area cleaned</li><li>Pre-rinse, foam bath and two-bucket hand wash</li><li>Hand dry</li><li>Streak-free windows and mirrors</li><li>Tire shine and door jambs</li></ul>
+          <ul class="ul"><li>Wheels, tires, exhaust tips and gas cap area cleaned</li><li>Pre-rinse, foam bath and two-bucket hand wash</li><li>Hand dry</li><li>Streak-free windows and mirrors</li><li>Tire shine and door jambs</li><li>Bug and tar spots removed</li></ul>
         </div>
         <span style="font-size: 14px; color: #B6B8BF;">About 1–2 hours</span>
       </article>
@@ -334,7 +334,6 @@ details.pricer[open] summary{background:transparent;border-color:#4A4B53;color:#
         <div class="tile"><span>Ceramic Spray Sealant<small>about 3 months of shine and beading</small></span><strong>$40</strong></div>
         <div class="tile"><span>Pet Hair Removal</span><strong>$30</strong></div>
         <div class="tile"><span>Extra-Dirty Interior<small>sand, spills, heavy use</small></span><strong>$35+</strong></div>
-        <div class="tile"><span>Bug &amp; Tar Removal</span><strong>$15</strong></div>
       </div>
       <span style="font-size: 14px; color: #B6B8BF;">Add to any package. NC sales tax included.</span>
   </div>
@@ -612,7 +611,7 @@ details.pricer[open] summary{background:transparent;border-color:#4A4B53;color:#
          {k:'Interior Detail',d:'About 1.5–2.5 hours',p:[105,125,145]},
          {k:'Premium Exterior Wash',d:'About 1–2 hours',p:[80,95,110]}];
   var V=[{k:'Car',d:'Sedan, coupe, hatchback'},{k:'Mid-size SUV',d:'2-row SUV, small truck'},{k:'Large SUV / truck / van',d:'3-row SUV, full-size truck, minivan'}];
-  var X=[['Carpet & Seat Shampoo',60],['Ceramic Spray Sealant',40],['Pet Hair Removal',30],['Bug & Tar Removal',15]];
+  var X=[['Carpet & Seat Shampoo',60,[0,1]],['Ceramic Spray Sealant',40,[0,2]],['Pet Hair Removal',30,[0,1]]];
   var back=document.getElementById('pm'), body=document.getElementById('pm-body'), prog=document.getElementById('pm-prog');
   if(!back) return;
   var st={step:1,s:null,v:null,x:{}}, last=null;
@@ -630,10 +629,10 @@ details.pricer[open] summary{background:transparent;border-color:#4A4B53;color:#
       o+='</div><button type="button" class="pm-backbtn" data-back="1">← Back</button>';
     } else {
       var tot=S[st.s].p[st.v], names=[];
-      X.forEach(function(x,i){if(st.x[i]){tot+=x[1];names.push(x[0])}});
+      X.forEach(function(x,i){if(st.x[i]&&x[2].indexOf(st.s)>-1){tot+=x[1];names.push(x[0])}});
       var msg='Hi, I would like a '+S[st.s].k+' for a '+V[st.v].k+(names.length?' with '+names.join(', '):'')+' ($'+tot+').';
       o+='<h2 id="pm-title">Your price</h2><p>'+esc(S[st.s].k)+' · '+esc(V[st.v].k)+'</p><div class="pm-total">$'+tot+'</div><div style="font-size:13px;color:#B6B8BF">NC sales tax included · pay after the job</div><div class="pm-ex">';
-      X.forEach(function(x,i){o+='<label><span><input type="checkbox" data-x="'+i+'"'+(st.x[i]?' checked':'')+'>'+esc(x[0])+'</span><b>+$'+x[1]+'</b></label>'});
+      X.forEach(function(x,i){if(x[2].indexOf(st.s)<0)return;o+='<label><span><input type="checkbox" data-x="'+i+'"'+(st.x[i]?' checked':'')+'>'+esc(x[0])+'</span><b>+$'+x[1]+'</b></label>'});
       o+='</div><div class="pm-row"><a class="btn btn-primary" href="'+JOT+'" target="_blank" rel="noopener">Book this</a><a class="btn btn-ghost" href="sms:'+TEL+'?&body='+encodeURIComponent(msg)+'">Text us this</a></div><button type="button" class="pm-backbtn" data-back="1">← Back</button>';
     }
     body.innerHTML=o;
@@ -643,7 +642,7 @@ details.pricer[open] summary{background:transparent;border-color:#4A4B53;color:#
   function close(){back.classList.remove('open'); document.body.style.overflow=''; if(last&&last.focus) last.focus()}
   body.addEventListener('click',function(e){
     var t=e.target.closest('[data-s],[data-v],[data-back]'); if(!t) return;
-    if(t.hasAttribute('data-s')){st.s=+t.getAttribute('data-s');st.step=2}
+    if(t.hasAttribute('data-s')){st.s=+t.getAttribute('data-s');st.x={};st.step=2}
     else if(t.hasAttribute('data-v')){st.v=+t.getAttribute('data-v');st.step=3}
     else {st.step-=1}
     draw();
