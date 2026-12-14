@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#050506">
 <title>Temiz Car Cleaning – Mobile Car Detailing in Greensboro, NC</title>
 <meta name="description" content="Luxury mobile car detailing in Greensboro, Jamestown, Pleasant Garden and High Point. We come to your driveway. Premium Exterior Wash from $80, Full Detail from $165.">
-<link rel="icon" href="/favicon.ico?v=3" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=3">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<link rel="icon" href="/favicon.ico?v=4" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=4">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=4">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
 <link rel="canonical" href="https://temizcarcleaning.com/">
 <meta property="og:title" content="Temiz Car Cleaning – Mobile Car Detailing in Greensboro, NC">
 <meta property="og:description" content="We come to your driveway. Premium Exterior Wash from $80, Full Detail from $165. Before and after photos on every job.">
@@ -111,7 +111,7 @@ form.card:hover{transform:none;border-color:#26272C;box-shadow:none}
 @font-face{font-family:Montserrat;font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/montserrat-500.woff2?v=1) format("woff2")}
 body{font-family:Mulish,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.005em}
 .btn{border-radius:6px;font-weight:700;font-size:15px;letter-spacing:.04em}
-.btn-primary{animation:none;box-shadow:inset 0 0 0 1px rgba(196,181,253,.28)}
+.btn-primary{box-shadow:inset 0 0 0 1px rgba(196,181,253,.28)}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:.26em}
 .lede{margin:0;font-size:20px;font-weight:400;letter-spacing:.05em;color:#DCDEE3}
 .sechead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;max-width:40em;margin:0 auto 14px}
@@ -124,6 +124,18 @@ article.card{border-top:2px solid #7C3AED}
 .topbar{border-radius:10px;border-color:#24252B}
 #area .areatabs,#area .legend{justify-content:center}
 #areanote,#extras .wrap>span{text-align:center}
+details.pricer:not([open]) summary{animation:pulse 2.4s ease-in-out infinite}
+details.pricer summary:hover{animation-play-state:paused}
+#services .card:nth-child(2) details.pricer summary{animation-delay:.35s}
+#services .card:nth-child(3) details.pricer summary{animation-delay:.7s}
+.zipcheck{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 auto;width:100%;max-width:420px}
+.zipcheck label{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#C4B5FD}
+.ziprow{display:flex;gap:10px;width:100%}
+.ziprow input{flex:1;min-width:0;min-height:48px;box-sizing:border-box;border:1px solid #3B3C43;border-radius:6px;padding:0 14px;font:inherit;font-size:17px;letter-spacing:.12em;color:#FFFFFF;background:#0B0B0D;font-variant-numeric:tabular-nums}
+.ziprow input:focus{outline:none;border-color:#A78BFA}
+#zipres{margin:0;min-height:1.55em;display:flex;align-items:flex-start;gap:10px;text-align:left;font-size:16px;color:#E6E7EB}
+#zipres i{flex:0 0 12px;height:12px;border-radius:50%;margin-top:.42em}
+@media (prefers-reduced-motion:reduce){details.pricer summary{animation:none!important}}
 .ba{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%}
 .ba-tabs{display:flex;gap:10px}
 .ba-tab{width:44px;height:38px;border-radius:6px;border:1px solid #2E2F36;background:#101013;color:#DCDEE3;font:inherit;font-weight:700;font-size:15px;cursor:pointer;transition:background-color .25s ease,border-color .25s ease,color .25s ease,transform .2s ease}
@@ -171,7 +183,7 @@ article.card{border-top:2px solid #7C3AED}
 .logo .logo-glow{animation:glowIn 1s ease 2.2s both}
 .logo .logo-spark{animation:twinkle .9s cubic-bezier(.2,.8,.2,1) 2.1s both,shimmer 3.6s ease-in-out 3.2s infinite}
 .dots{animation:flowUp 1s cubic-bezier(.2,.7,.2,1) 2.4s both}
-.js-rv .rv{opacity:0;transform:translateY(44px);filter:blur(8px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s cubic-bezier(.2,.7,.2,1)!important}
+.js-rv .rv{opacity:0;transform:translateY(26px);filter:blur(5px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s cubic-bezier(.2,.7,.2,1)!important}
 .js-rv .rv.in{opacity:1;transform:none;filter:blur(0)}
 @media (prefers-reduced-motion:reduce){.topbar,.dots,.heroin>*,.logo-car,.logo-name,.logo-tag,.logo .logo-glow,.logo .logo-spark{animation:none!important}}
 @media (max-width:900px){.hero,.grid3,.grid2,.grid4,.footcols,.addons,.tiles{grid-template-columns:1fr}.hero{padding-block:36px 44px;gap:32px}.navlinks{display:none}}
@@ -321,8 +333,13 @@ article.card{border-top:2px solid #7C3AED}
     <div class="sechead">
       <span class="eyebrow">Where we work</span>
       <h2 style="font-size: 38px; font-weight: 700; letter-spacing: 0; color: #FFFFFF;">Service Area</h2>
-      <p style="margin: 0; color: #E6E7EB;">Select your city to view it on the map.</p>
+      <p style="margin: 0; color: #E6E7EB;">Enter your ZIP code or select your city.</p>
     </div>
+    <form class="zipcheck" id="zipcheck" novalidate>
+      <label for="zip-in">Check your ZIP code</label>
+      <div class="ziprow"><input id="zip-in" name="zip" type="text" inputmode="numeric" maxlength="5" placeholder="27406" autocomplete="postal-code" aria-describedby="zipres"><button class="btn btn-ghost" type="submit">Check</button></div>
+      <p id="zipres" role="status" aria-live="polite"></p>
+    </form>
     <div class="areatabs"><button type="button" class="areatab on" data-lat="36.01" data-lng="-79.78" data-zoom="9" data-note="No travel fee within about 15 miles of southeast Greensboro. From 15 to 25 miles there is a $30 travel fee.">Whole area</button><button type="button" class="areatab" data-lat="36.0726" data-lng="-79.792" data-zoom="11" data-note="Greensboro: no travel fee anywhere in the city.">Greensboro</button><button type="button" class="areatab" data-lat="35.9943" data-lng="-79.9353" data-zoom="12" data-note="Jamestown: no travel fee.">Jamestown</button><button type="button" class="areatab" data-lat="35.9621" data-lng="-79.7623" data-zoom="12" data-note="Pleasant Garden: no travel fee.">Pleasant Garden</button><button type="button" class="areatab" data-lat="35.9557" data-lng="-80.0053" data-zoom="11" data-note="High Point: no travel fee.">High Point</button><button type="button" class="areatab" data-lat="36.05" data-lng="-79.8" data-zoom="9" data-note="Kernersville, Burlington, Thomasville, Oak Ridge and Summerfield: $30 travel fee. Beyond 25 miles, text us first.">Farther out</button></div>
     <div id="areamap"><svg viewBox="0 0 560 340" role="img" aria-label="Service area map: no travel fee within about 15 miles of southeast Greensboro, 30 dollar travel fee from 15 to 25 miles"><rect width="560" height="340" fill="#17181C"></rect><circle cx="280" cy="170" r="150" fill="#C0392B" fill-opacity="0.22" stroke="#E0584A" stroke-width="2"></circle><circle cx="280" cy="170" r="90" fill="#17181C"></circle><circle cx="280" cy="170" r="90" fill="#2E9E5B" fill-opacity="0.30" stroke="#3CCB78" stroke-width="2"></circle><circle cx="276" cy="144" r="4" fill="#FFFFFF"></circle><text x="276" y="160" text-anchor="middle" font-family="Mulish, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Greensboro</text><circle cx="228" cy="176" r="4" fill="#FFFFFF"></circle><text x="228" y="192" text-anchor="middle" font-family="Mulish, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Jamestown</text><circle cx="204" cy="192" r="4" fill="#FFFFFF"></circle><text x="204" y="208" text-anchor="middle" font-family="Mulish, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">High Point</text><circle cx="286" cy="190" r="4" fill="#FFFFFF"></circle><text x="294" y="194" font-family="Mulish, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Pleasant Garden</text><circle cx="183" cy="124" r="4" fill="#E7C9C4"></circle><text x="183" y="140" text-anchor="middle" font-family="Mulish, sans-serif" font-size="12" font-weight="600" fill="#E7C9C4">Kernersville</text><circle cx="394" cy="134" r="4" fill="#E7C9C4"></circle><text x="394" y="150" text-anchor="middle" font-family="Mulish, sans-serif" font-size="12" font-weight="600" fill="#E7C9C4">Burlington</text><circle cx="179" cy="224" r="4" fill="#E7C9C4"></circle><text x="179" y="240" text-anchor="middle" font-family="Mulish, sans-serif" font-size="12" font-weight="600" fill="#E7C9C4">Thomasville</text><circle cx="209" cy="104" r="4" fill="#E7C9C4"></circle><text x="209" y="120" text-anchor="middle" font-family="Mulish, sans-serif" font-size="12" font-weight="600" fill="#E7C9C4">Oak Ridge</text><circle cx="240" cy="87" r="4" fill="#E7C9C4"></circle><text x="240" y="103" text-anchor="middle" font-family="Mulish, sans-serif" font-size="12" font-weight="600" fill="#E7C9C4">Summerfield</text></svg></div>
     <div class="legend"><span><i style="background: #2E9E5B;"></i>No travel fee</span><span><i style="background: #C0392B;"></i>$30 travel fee</span><span><i style="background: #6B6E76;"></i>Farther: text us</span></div>
@@ -426,11 +443,13 @@ article.card{border-top:2px solid #7C3AED}
       <h2 style="font-size: 38px; font-weight: 700; letter-spacing: 0;">Frequently Asked Questions</h2>
     </div>
     <div class="grid2" style="gap: 0 48px;">
-      <div class="faq"><h3>Do I need to be home?</h3><p>No. Leave the car unlocked or hand over a key, and make sure the outdoor outlet and the spigot are reachable. You get photos when it's done.</p></div>
+      <div class="faq"><h3>How do I book?</h3><p>Text (336) 505-7133 or use the booking form. We confirm your appointment within a few hours during business hours.</p></div>
+      <div class="faq"><h3>Do I need to be home?</h3><p>No. Leave the car unlocked or hand over a key, and make sure an outdoor outlet and a water spigot are reachable. You receive photos when the work is done.</p></div>
+      <div class="faq"><h3>How long does it take?</h3><p>A Premium Exterior Wash takes about 1–2 hours, an Interior Detail about 1.5–2.5 hours and a Full Detail about 4 hours.</p></div>
+      <div class="faq"><h3>Is there a travel fee?</h3><p>Not within about 15 miles of southeast Greensboro. From 15 to 25 miles there is a $30 travel fee. Enter your ZIP code in the Service Area section to check.</p></div>
       <div class="faq"><h3>How do I pay?</h3><p>After you've checked the car: Zelle, Cash App or cash. Prices include NC sales tax; nothing is added on top.</p></div>
-      <div class="faq"><h3>Is Temiz Car Cleaning a registered business?</h3><p>Yes. Temiz Car Cleaning is a registered North Carolina business.</p></div>
-      <div class="faq"><h3>What about rain?</h3><p>Light rain or drizzle doesn't stop us. If steady rain would keep the car from drying properly, we move you to the next open slot at no charge.</p></div>
-      <div class="faq"><h3>Is my BMW or Tesla safe with you?</h3><p>Yes. Every car gets the same paint-safe method: pH-neutral shampoo, two buckets with grit guards and a clean microfiber for each area. Products are tested on a hidden spot first.</p></div>
+      <div class="faq"><h3>What happens if it rains?</h3><p>Light rain or drizzle doesn't stop us. If steady rain would keep the car from drying properly, we move you to the next open slot at no charge.</p></div>
+      <div class="faq"><h3>Is the process safe for my paint?</h3><p>Yes. Every car gets the same paint-safe method: pH-neutral shampoo, two buckets with grit guards and a clean microfiber for each area. Products are tested on a hidden spot first.</p></div>
       <div class="faq"><h3>Do you polish or remove scratches?</h3><p>No. We clean; we don't polish, clay or do paint correction. That is exactly how we keep your paint safe.</p></div>
     </div>
   </div>
@@ -497,6 +516,28 @@ article.card{border-top:2px solid #7C3AED}
       });
     }catch(e){ map=null; }
   }
+  (function(){
+    var f=document.getElementById('zipcheck'); if(!f) return;
+    var inp=document.getElementById('zip-in'), res=document.getElementById('zipres'), Z={"24069":[36.593,-79.657],"24148":[36.587,-79.869],"24165":[36.597,-80.037],"24541":[36.578,-79.441],"24544":[36.58,-79.39],"27006":[36.007,-80.446],"27009":[36.227,-80.093],"27010":[36.183,-80.339],"27012":[36.034,-80.396],"27016":[36.456,-80.219],"27018":[36.203,-80.528],"27019":[36.273,-80.225],"27021":[36.295,-80.356],"27022":[36.513,-80.21],"27023":[36.097,-80.421],"27025":[36.37,-79.965],"27027":[36.428,-79.957],"27028":[35.922,-80.537],"27040":[36.167,-80.38],"27042":[36.348,-80.049],"27043":[36.334,-80.439],"27045":[36.229,-80.294],"27046":[36.49,-80.086],"27048":[36.471,-79.901],"27050":[36.234,-80.391],"27051":[36.18,-80.163],"27052":[36.319,-80.148],"27094":[36.24,-80.293],"27098":[36.24,-80.293],"27099":[36.24,-80.293],"27101":[36.102,-80.223],"27102":[36.032,-80.396],"27103":[36.067,-80.302],"27104":[36.092,-80.322],"27105":[36.144,-80.238],"27106":[36.143,-80.307],"27107":[36.04,-80.193],"27108":[36.028,-80.207],"27109":[36.028,-80.207],"27110":[36.028,-80.207],"27111":[36.1,-80.244],"27113":[36.1,-80.244],"27114":[36.1,-80.244],"27115":[36.1,-80.244],"27116":[36.1,-80.244],"27117":[36.028,-80.207],"27120":[36.1,-80.244],"27127":[36.042,-80.261],"27130":[36.028,-80.207],"27150":[36.028,-80.207],"27151":[36.11,-80.24],"27152":[36.028,-80.207],"27155":[36.028,-80.207],"27156":[36.14,-80.22],"27157":[36.028,-80.207],"27198":[36.028,-80.207],"27199":[36.1,-80.244],"27201":[36.032,-79.486],"27202":[36.185,-79.505],"27203":[35.732,-79.789],"27204":[35.788,-79.721],"27205":[35.64,-79.851],"27207":[35.613,-79.373],"27208":[35.567,-79.522],"27209":[35.36,-79.78],"27212":[36.466,-79.275],"27213":[35.648,-79.415],"27214":[36.202,-79.71],"27215":[36.032,-79.489],"27216":[36.047,-79.48],"27217":[36.129,-79.411],"27220":[36.02,-79.48],"27228":[35.783,-79.13],"27230":[35.803,-79.88],"27231":[36.202,-79.167],"27233":[35.934,-79.702],"27235":[36.1,-80.01],"27239":[35.62,-80.096],"27243":[36.091,-79.188],"27244":[36.103,-79.507],"27247":[35.451,-79.783],"27248":[35.792,-79.713],"27249":[36.118,-79.569],"27252":[35.564,-79.338],"27253":[36.031,-79.381],"27256":[35.56,-79.282],"27258":[36.092,-79.364],"27259":[35.492,-79.479],"27260":[35.954,-79.988],"27261":[36.081,-80.024],"27262":[35.973,-80.011],"27263":[35.936,-79.939],"27264":[36.081,-80.024],"27265":[36.004,-80.004],"27268":[35.97,-79.994],"27278":[36.076,-79.091],"27282":[35.999,-79.929],"27283":[35.954,-79.639],"27284":[36.117,-80.083],"27285":[36.12,-80.074],"27288":[36.5,-79.759],"27289":[36.392,-79.773],"27291":[36.415,-79.194],"27292":[35.823,-80.262],"27293":[35.883,-80.276],"27294":[35.824,-80.253],"27295":[35.868,-80.315],"27298":[35.873,-79.582],"27299":[35.756,-80.375],"27301":[36.116,-79.668],"27302":[36.098,-79.272],"27310":[36.167,-79.98],"27311":[36.49,-79.474],"27312":[35.769,-79.175],"27313":[35.952,-79.755],"27314":[36.293,-79.216],"27315":[36.487,-79.404],"27316":[35.714,-79.647],"27317":[35.849,-79.802],"27320":[36.343,-79.664],"27321":[36.35,-79.66],"27322":[36.35,-79.66],"27323":[36.392,-79.773],"27325":[35.453,-79.582],"27326":[36.443,-79.561],"27340":[35.949,-79.33],"27341":[35.528,-79.698],"27342":[36.076,-79.621],"27344":[35.735,-79.457],"27349":[35.907,-79.428],"27350":[35.83,-79.899],"27351":[35.66,-80.284],"27355":[35.796,-79.551],"27356":[35.421,-79.783],"27357":[36.255,-79.971],"27358":[36.224,-79.89],"27359":[36.021,-79.357],"27360":[35.871,-80.091],"27361":[35.883,-80.276],"27370":[35.843,-79.99],"27371":[35.378,-79.909],"27373":[36.01,-80.139],"27374":[35.903,-80.257],"27375":[36.392,-79.773],"27377":[36.033,-79.597],"27379":[36.391,-79.347],"27395":[36.07,-79.79],"27401":[36.07,-79.768],"27402":[36.073,-79.792],"27403":[36.064,-79.82],"27404":[36.073,-79.792],"27405":[36.121,-79.773],"27406":[36.022,-79.782],"27407":[36.033,-79.863],"27408":[36.106,-79.817],"27409":[36.078,-79.909],"27410":[36.103,-79.879],"27411":[36.073,-79.792],"27412":[36.066,-79.807],"27413":[36.073,-79.792],"27415":[36.073,-79.792],"27416":[36.073,-79.792],"27417":[36.073,-79.792],"27419":[36.073,-79.792],"27420":[36.113,-79.776],"27425":[36.073,-79.792],"27427":[36.073,-79.792],"27429":[36.073,-79.792],"27435":[36.073,-79.792],"27438":[36.073,-79.792],"27455":[36.182,-79.806],"27480":[36.07,-79.79],"27495":[36.073,-79.792],"27497":[36.08,-79.828],"27498":[36.073,-79.792],"27499":[36.073,-79.792],"27510":[35.906,-79.09],"27514":[35.92,-79.037],"27515":[35.913,-79.056],"27516":[35.916,-79.1],"27517":[35.918,-79.004],"27541":[36.252,-79.083],"27599":[36.053,-79.108],"28039":[35.681,-80.435],"28071":[35.55,-80.335],"28146":[35.619,-80.402],"28159":[35.692,-80.433]}, C0=[36.01,-79.78], pin=null;
+    function mi(a,b){var r=Math.PI/180,x=Math.sin((b[0]-a[0])*r/2),y=Math.sin((b[1]-a[1])*r/2),h=x*x+Math.cos(a[0]*r)*Math.cos(b[0]*r)*y*y;return 7917.6*Math.asin(Math.sqrt(h))}
+    function say(color,text){res.innerHTML='';if(color){var d=document.createElement('i');d.style.background=color;res.appendChild(d)}var s=document.createElement('span');s.textContent=text;res.appendChild(s)}
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var z=(inp.value||'').replace(/\D/g,'').slice(0,5);
+      if(z.length!==5){say('','Please enter a 5-digit ZIP code.');return}
+      var p=Z[z];
+      if(!p){if(pin&&map){map.removeLayer(pin);pin=null}say('#6B6E76','ZIP '+z+' is outside our regular service area. Text us at (336) 505-7133 and we will let you know if we can come to you.');return}
+      var d=mi(C0,p);
+      if(d<=15)say('#2E9E5B','ZIP '+z+' is in the green zone. No travel fee.');
+      else if(d<=25)say('#C0392B','ZIP '+z+' is in the red zone. A $30 travel fee applies.');
+      else say('#6B6E76','ZIP '+z+' is outside our regular service area. Text us at (336) 505-7133 and we will let you know if we can come to you.');
+      if(map&&window.L){
+        if(pin)map.removeLayer(pin);
+        pin=L.circleMarker(p,{radius:9,color:'#FFFFFF',weight:2.5,fillColor:'#8A5CF5',fillOpacity:1,interactive:false}).addTo(map).bindTooltip('ZIP '+z,{permanent:true,direction:'top',offset:[0,-10],className:'citylbl'});
+        map.flyTo(p,d<=25?10:9,{duration:.8});
+      }
+    });
+  })();
   tabs.forEach(function(t){
     t.addEventListener('click',function(){
       tabs.forEach(function(x){x.classList.remove('on')}); t.classList.add('on');
@@ -613,23 +654,26 @@ article.card{border-top:2px solid #7C3AED}
 (function(){
   if(!('IntersectionObserver' in window)) return;
   if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var sel='section:not(.hero2) .eyebrow,section:not(.hero2) h2,section:not(.hero2) h2+p,#services .card,.tile,.ba,.step,.faq,.areatabs,#areamap,.legend,#areanote,#book .wrap>.grid2>*,.footcols>*';
+  var sel='section:not(.hero2) .eyebrow,section:not(.hero2) h2,section:not(.hero2) h2+p,#services .card,.tile,#extras .wrap>span,.ba-tabs,.ba-frame,.ba-hint,.zipcheck,.step,.faq,.areatabs,#areamap,.legend,#areanote,#book .wrap>.grid2>*,.footcols>*,footer .wrap>div:last-child';
   var els=[].slice.call(document.querySelectorAll(sel));
   if(!els.length) return;
   var vh=window.innerHeight||800;
-  els=els.filter(function(el){return el.getBoundingClientRect().top>vh*0.9});
-  els.forEach(function(el){el.classList.add('rv')});
+  els.forEach(function(el){if(el.getBoundingClientRect().top>vh*0.92)el.classList.add('rv')});
   document.documentElement.classList.add('js-rv');
   function show(el){
-    var sibs=[].slice.call(el.parentNode.children).filter(function(c){return c.classList.contains('rv')});
-    var d=Math.min(Math.max(sibs.indexOf(el),0),5)*110;
+    if(!el.classList.contains('rv')||el.classList.contains('in')) return;
+    var sibs=[].slice.call(el.parentNode.children).filter(function(c){return c.classList.contains('rv')&&!c.classList.contains('in')});
+    var d=Math.min(Math.max(sibs.indexOf(el),0),5)*90;
     el.style.transitionDelay=d+'ms';
     el.classList.add('in');
-    setTimeout(function(){el.classList.remove('rv');el.classList.remove('in');el.style.transitionDelay=''},d+1100);
+    clearTimeout(el._rv);
+    el._rv=setTimeout(function(){el.classList.remove('rv');el.classList.remove('in');el.style.transitionDelay=''},d+950);
   }
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);show(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:0.06});
+  function hide(el){
+    clearTimeout(el._rv);el.style.transitionDelay='';el.classList.remove('in');el.classList.add('rv');
+  }
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)show(e.target);else hide(e.target)})},{rootMargin:'0px 0px -6% 0px',threshold:0.05});
   els.forEach(function(el){io.observe(el)});
-  setTimeout(function(){els.forEach(function(el){if(el.classList.contains('rv')&&!el.classList.contains('in')&&el.getBoundingClientRect().top<(window.innerHeight||800)){io.unobserve(el);show(el)}})},1500);
 })();
 </script>
 
