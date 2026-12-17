@@ -139,7 +139,7 @@ details.pricer[open] summary{background:transparent;border-color:#4A4B53;color:#
 .logo .logo-glow{animation:glowIn 1s ease 2.2s both,breathe 4.6s ease-in-out 3.2s infinite}
 .logo-mini .logo-spark{animation:flare 4.6s ease-in-out 1s infinite}
 @media (prefers-reduced-motion:reduce){.logo .logo-spark2,.logo-mini .logo-spark{animation:none!important}}
-.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:900px){.tiles{grid-template-columns:1fr}}
 .zipcheck{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 auto;width:100%;max-width:420px}
 .zipcheck label{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#EBB8C2}
@@ -295,7 +295,7 @@ details.pricer[open] summary{background:transparent;border-color:#4A4B53;color:#
         </details>
         <div style="display: flex; flex-direction: column; gap: 8px;">
           <span class="from">What's included</span>
-          <ul class="ul"><li>Wheels, tires, exhaust tips and gas cap area cleaned</li><li>Pre-rinse, foam bath and two-bucket hand wash</li><li>Hand dry</li><li>Streak-free windows and mirrors</li><li>Tire shine and door jambs</li><li>Bug and tar spots removed</li></ul>
+          <ul class="ul"><li>Wheels, tires, exhaust tips and gas cap area cleaned</li><li>Pre-rinse, foam bath and two-bucket hand wash</li><li>Hand dry</li><li>Streak-free windows and mirrors</li><li>Tire shine and door jambs</li><li>Bug and tar spots removed</li><li>Ceramic spray sealant for gloss and water beading</li></ul>
         </div>
         <span style="font-size: 14px; color: #B6B8BF;">About 1–2 hours</span>
       </article>
@@ -331,7 +331,6 @@ details.pricer[open] summary{background:transparent;border-color:#4A4B53;color:#
     </div>
       <div class="tiles">
         <div class="tile"><span>Carpet &amp; Seat Shampoo<small>carpets, mats and cloth seats</small></span><strong>$60</strong></div>
-        <div class="tile"><span>Ceramic Spray Sealant<small>about 3 months of shine and beading</small></span><strong>$40</strong></div>
         <div class="tile"><span>Pet Hair Removal</span><strong>$30</strong></div>
         <div class="tile"><span>Extra-Dirty Interior<small>sand, spills, heavy use</small></span><strong>$35+</strong></div>
       </div>
@@ -437,7 +436,7 @@ details.pricer[open] summary{background:transparent;border-color:#4A4B53;color:#
         </div>
         <div class="grid2" style="gap: 16px;">
           <div class="field"><label for="f-day">Preferred day</label><input id="f-day" name="day" type="text" placeholder="Saturday morning"></div>
-          <div class="field"><label for="f-addons">Add-ons</label><input id="f-addons" name="addons" type="text" placeholder="Shampoo, pet hair, sealant…"></div>
+          <div class="field"><label for="f-addons">Add-ons</label><input id="f-addons" name="addons" type="text" placeholder="Shampoo, pet hair…"></div>
         </div>
         <div class="field"><label for="f-notes">Anything we should know?</label><textarea id="f-notes" name="notes" placeholder="Spigot is on the left side of the house. Dog hair in the back seat."></textarea></div>
         <a class="btn btn-primary" href="https://form.jotform.com/263358596996078" target="_blank" rel="noopener" style="width: 100%; box-sizing: border-box;">Request a time</a>
@@ -611,7 +610,7 @@ details.pricer[open] summary{background:transparent;border-color:#4A4B53;color:#
          {k:'Interior Detail',d:'About 1.5–2.5 hours',p:[105,125,145]},
          {k:'Premium Exterior Wash',d:'About 1–2 hours',p:[80,95,110]}];
   var V=[{k:'Car',d:'Sedan, coupe, hatchback'},{k:'Mid-size SUV',d:'2-row SUV, small truck'},{k:'Large SUV / truck / van',d:'3-row SUV, full-size truck, minivan'}];
-  var X=[['Carpet & Seat Shampoo',60,[0,1]],['Ceramic Spray Sealant',40,[0,2]],['Pet Hair Removal',30,[0,1]]];
+  var X=[['Carpet & Seat Shampoo',60,[0,1]],['Pet Hair Removal',30,[0,1]]];
   var back=document.getElementById('pm'), body=document.getElementById('pm-body'), prog=document.getElementById('pm-prog');
   if(!back) return;
   var st={step:1,s:null,v:null,x:{}}, last=null;
