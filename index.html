@@ -201,6 +201,23 @@ details.pricer[open] summary{background:transparent;border-color:#4A4B53;color:#
 @media (prefers-reduced-motion:reduce){.topbar,.dots,.heroin>*,.logo-car,.logo-name,.logo-tag,.logo .logo-glow,.logo .logo-spark{animation:none!important}}
 @media (max-width:900px){.hero,.grid3,.grid2,.grid4,.footcols,.addons,.tiles{grid-template-columns:1fr}.hero{padding-block:36px 44px;gap:32px}.navlinks{display:none}}
 @media (max-width:600px){.grid4{grid-template-columns:1fr}.price{font-size:30px}#areamap{height:340px}}
+
+.xpanel{position:relative;display:flex;flex-direction:column;align-items:center;gap:20px;padding:40px 34px 34px;border:1px solid #2B2226;border-radius:18px;background:linear-gradient(180deg,#151215 0%,#0E0D10 100%);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.xpanel::before{content:"";position:absolute;left:50%;top:-1px;width:min(340px,60%);height:2px;transform:translateX(-50%);background:linear-gradient(90deg,rgba(168,52,77,0),#A8344D,rgba(168,52,77,0))}
+.xpanel .sechead{margin-bottom:4px}
+.xpanel .sechead h2::after{display:none}
+.xpanel .tiles{width:100%}
+.xpanel>span{text-align:center}
+.mbar{display:none}
+@media (max-width:600px){
+.xpanel{padding:30px 16px 26px;border-radius:14px}
+#services{padding-bottom:28px!important}
+#extras{padding-top:0!important;padding-bottom:72px!important}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:1500;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(11,11,13,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid #24252B;transform:translateY(115%);transition:transform .3s ease}
+.mbar.on{transform:none}
+.mbar .btn{flex:1;min-height:46px;animation:none;font-size:15px}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+}
 </style>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -226,7 +243,7 @@ details.pricer[open] summary{background:transparent;border-color:#4A4B53;color:#
 <style>.hero2{min-height:100vh}</style>
 </head>
 <body>
-<nav class="dots" aria-label="Page sections"><a href="#top" aria-label="Home"><span>Home</span></a><a href="#services" aria-label="Services"><span>Services</span></a><a href="#extras" aria-label="Add-ons"><span>Add-ons</span></a><a href="#area" aria-label="Service Area"><span>Service Area</span></a><a href="#work" aria-label="Before & After"><span>Before &amp; After</span></a><a href="#how" aria-label="How It Works"><span>How It Works</span></a><a href="#book" aria-label="Book"><span>Book</span></a><a href="#faq" aria-label="FAQ"><span>FAQ</span></a></nav>
+<nav class="dots" aria-label="Page sections"><a href="#top" aria-label="Home"><span>Home</span></a><a href="#services" aria-label="Services"><span>Services</span></a><a href="#extras" aria-label="Add-ons"><span>Add-ons</span></a><a href="#work" aria-label="Before & After"><span>Before &amp; After</span></a><a href="#area" aria-label="Service Area"><span>Service Area</span></a><a href="#how" aria-label="How It Works"><span>How It Works</span></a><a href="#book" aria-label="Book"><span>Book</span></a><a href="#faq" aria-label="FAQ"><span>FAQ</span></a></nav>
 <div style="width: 100%; min-height: 100px; box-sizing: border-box; display: flex; flex-direction: column;">
 
 <!-- Hero -->
@@ -253,7 +270,7 @@ details.pricer[open] summary{background:transparent;border-color:#4A4B53;color:#
 </section>
 
 <!-- Services -->
-<section id="services" style="padding-block: 104px;">
+<section id="services" style="padding-block: 104px 44px;">
   <div class="wrap" style="display: flex; flex-direction: column; gap: 28px;">
     <div class="sechead">
       <span class="eyebrow">Packages &amp; pricing</span>
@@ -323,11 +340,11 @@ details.pricer[open] summary{background:transparent;border-color:#4A4B53;color:#
 </section>
 
 <!-- Add-ons -->
-<section id="extras" style="background: #050506; padding-block: 104px; border-top: 1px solid #232429; border-bottom: 1px solid #232429;">
-  <div class="wrap" style="display: flex; flex-direction: column; gap: 24px;">
+<section id="extras" style="padding-block: 0 96px;">
+  <div class="wrap"><div class="xpanel">
     <div class="sechead">
       <span class="eyebrow">Add-ons</span>
-      <h2 style="font-size: 38px; font-weight: 700; letter-spacing: 0;">Extra Services</h2>
+      <h2 style="font-size: 30px; font-weight: 700; letter-spacing: 0;">Extra Services</h2>
     </div>
       <div class="tiles">
         <div class="tile"><span>Carpet &amp; Seat Shampoo<small>carpets, mats and cloth seats</small></span><strong>$60</strong></div>
@@ -336,6 +353,27 @@ details.pricer[open] summary{background:transparent;border-color:#4A4B53;color:#
       </div>
       <span style="font-size: 14px; color: #B6B8BF;">Add to any package. NC sales tax included.</span>
       <span style="font-size: 14px; color: #B6B8BF; text-align: center; max-width: 560px;">Each issue is charged once, and any extra is confirmed with you before we start. Add-ons never total more than $100.</span>
+  </div></div>
+</section>
+
+<!-- Before / after -->
+<section id="work" style="padding-block: 104px;">
+  <div class="wrap" style="display: flex; flex-direction: column; gap: 28px;">
+    <div class="sechead">
+      <span class="eyebrow">Results</span>
+      <h2 style="font-size: 38px; font-weight: 700; letter-spacing: 0;">See the Difference</h2>
+      <p style="margin: 0; color: #DCDEE3;">Photographs from recent details are published here.</p>
+    </div>
+    <div class="ba" id="ba">
+      <div class="ba-tabs" role="tablist" aria-label="Choose a photo pair"><button type="button" class="ba-tab on" role="tab" aria-selected="true" aria-label="Photo pair 1">1</button><button type="button" class="ba-tab" role="tab" aria-selected="false" aria-label="Photo pair 2">2</button><button type="button" class="ba-tab" role="tab" aria-selected="false" aria-label="Photo pair 3">3</button></div>
+      <div class="ba-frame">
+        <div class="ba-bar" aria-hidden="true"><i></i></div>
+        <div class="ba-slide on" data-n="1"><div class="ba-layer after" role="img" aria-label="Car interior after detailing" data-bg="/img/interior-after.jpg?v=2"></div><div class="ba-layer before" role="img" aria-label="Car interior before detailing" data-bg="/img/interior-before.jpg?v=2"></div></div><div class="ba-slide" data-n="2"><div class="ba-layer after" role="img" aria-label="Wheel and tire after cleaning" data-bg="/img/wheel-after.jpg?v=2"></div><div class="ba-layer before" role="img" aria-label="Wheel and tire before cleaning" data-bg="/img/wheel-before.jpg?v=2"></div></div><div class="ba-slide" data-n="3"><div class="ba-layer after"><span>After photo 3</span></div><div class="ba-layer before"><span>Before photo 3</span></div></div>
+        <span class="ba-lab b">Before</span><span class="ba-lab a">After</span>
+        <div class="ba-handle" role="slider" tabindex="0" aria-label="Drag to compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="ba-knob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"></path></svg></span></div>
+      </div>
+      <p class="ba-hint">Drag slider to compare</p>
+    </div>
   </div>
 </section>
 
@@ -359,26 +397,6 @@ details.pricer[open] summary{background:transparent;border-color:#4A4B53;color:#
   </div>
 </section>
 
-<!-- Before / after -->
-<section id="work" style="padding-block: 104px;">
-  <div class="wrap" style="display: flex; flex-direction: column; gap: 28px;">
-    <div class="sechead">
-      <span class="eyebrow">Results</span>
-      <h2 style="font-size: 38px; font-weight: 700; letter-spacing: 0;">See the Difference</h2>
-      <p style="margin: 0; color: #DCDEE3;">Photographs from recent details are published here.</p>
-    </div>
-    <div class="ba" id="ba">
-      <div class="ba-tabs" role="tablist" aria-label="Choose a photo pair"><button type="button" class="ba-tab on" role="tab" aria-selected="true" aria-label="Photo pair 1">1</button><button type="button" class="ba-tab" role="tab" aria-selected="false" aria-label="Photo pair 2">2</button><button type="button" class="ba-tab" role="tab" aria-selected="false" aria-label="Photo pair 3">3</button></div>
-      <div class="ba-frame">
-        <div class="ba-bar" aria-hidden="true"><i></i></div>
-        <div class="ba-slide on" data-n="1"><div class="ba-layer after" role="img" aria-label="Car interior after detailing" style="background:url(/img/interior-after.jpg?v=2) center/cover no-repeat"></div><div class="ba-layer before" role="img" aria-label="Car interior before detailing" style="background:url(/img/interior-before.jpg?v=2) center/cover no-repeat"></div></div><div class="ba-slide" data-n="2"><div class="ba-layer after" role="img" aria-label="Wheel and tire after cleaning" style="background:url(/img/wheel-after.jpg?v=2) center/cover no-repeat"></div><div class="ba-layer before" role="img" aria-label="Wheel and tire before cleaning" style="background:url(/img/wheel-before.jpg?v=2) center/cover no-repeat"></div></div><div class="ba-slide" data-n="3"><div class="ba-layer after"><span>After photo 3</span></div><div class="ba-layer before"><span>Before photo 3</span></div></div>
-        <span class="ba-lab b">Before</span><span class="ba-lab a">After</span>
-        <div class="ba-handle" role="slider" tabindex="0" aria-label="Drag to compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="ba-knob"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"></path></svg></span></div>
-      </div>
-      <p class="ba-hint">Drag slider to compare</p>
-    </div>
-  </div>
-</section>
 
 <!-- How it works -->
 <section id="how" style="padding-block: 104px;">
@@ -488,8 +506,8 @@ details.pricer[open] summary{background:transparent;border-color:#4A4B53;color:#
         <a href="#top">Home</a>
         <a href="#services">Services</a>
         <a href="#extras">Add-ons</a>
-        <a href="#area">Service Area</a>
         <a href="#work">Before &amp; After</a>
+        <a href="#area">Service Area</a>
         <a href="#book">Book</a>
       </div>
       <div class="footlist">
@@ -718,6 +736,22 @@ details.pricer[open] summary{background:transparent;border-color:#4A4B53;color:#
     requestAnimationFrame(tick);
   }
   set(50,false);requestAnimationFrame(tick);
+})();
+</script>
+<div class="mbar" id="mbar"><a class="btn btn-primary" href="https://book.squareup.com/appointments/pnwm9jg6atpuz0/location/LS7HGHK62Q5XQ/services" target="_blank" rel="noopener">Book Now</a><a class="btn btn-ghost" href="sms:+13365057133">Text Us</a></div>
+<script>
+(function(){
+  var bar=document.getElementById('mbar'),book=document.getElementById('book');if(!bar)return;
+  var inBook=false;
+  function upd(){bar.classList.toggle('on',(window.scrollY||0)>window.innerHeight*.6&&!inBook)}
+  if(book&&'IntersectionObserver' in window){new IntersectionObserver(function(es){inBook=es[0].isIntersecting;upd()},{threshold:.15}).observe(book)}
+  window.addEventListener('scroll',upd,{passive:true});upd();
+})();
+/* load before/after photos only when the slider is near the screen */
+(function(){
+  var f=document.querySelector('.ba-frame');if(!f)return;
+  function load(){[].forEach.call(f.querySelectorAll('[data-bg]'),function(el){el.style.background='url('+el.getAttribute('data-bg')+') center/cover no-repeat';el.removeAttribute('data-bg')})}
+  if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){load();o.disconnect()}},{rootMargin:'900px 0px'});o.observe(f)}else load();
 })();
 </script>
 </body>
